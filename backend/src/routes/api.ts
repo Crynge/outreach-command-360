@@ -10,7 +10,8 @@ const createCampaignSchema = z.object({
   name: z.string().min(4),
   objective: z.string().min(12),
   targetRegion: z.string().min(2),
-  dailyVolume: z.number().int().positive().max(5000)
+  dailyVolume: z.number().int().positive().max(5000),
+  funnelId: z.string().min(3)
 });
 
 const verifyDomainSchema = z.object({
@@ -18,6 +19,15 @@ const verifyDomainSchema = z.object({
 });
 
 const contactActionSchema = z.object({
+  contactId: z.string().min(3)
+});
+
+const integrationTestSchema = z.object({
+  integrationId: z.string().min(3)
+});
+
+const funnelEvaluationSchema = z.object({
+  funnelId: z.string().min(3),
   contactId: z.string().min(3)
 });
 
@@ -67,6 +77,28 @@ apiRouter.post("/lead-score/recalculate", (request, response) => {
 
 apiRouter.get("/analytics/timeline", (_request, response) => {
   response.json(memoryStore.analyticsTimeline());
+});
+
+apiRouter.get("/integrations", (_request, response) => {
+  response.json(memoryStore.listIntegrations());
+});
+
+apiRouter.post("/integrations/test", (request, response) => {
+  const payload = integrationTestSchema.parse(request.body);
+  response.json(memoryStore.testIntegration(payload.integrationId));
+});
+
+apiRouter.get("/funnels", (_request, response) => {
+  response.json(memoryStore.listFunnels());
+});
+
+apiRouter.post("/funnels/evaluate", (request, response) => {
+  const payload = funnelEvaluationSchema.parse(request.body);
+  response.json(memoryStore.evaluateFunnelSelection(payload));
+});
+
+apiRouter.get("/scale/topology", (_request, response) => {
+  response.json(memoryStore.scaleTopology());
 });
 
 webhookRouter.post("/n8n/campaign-updates", (request, response) => {

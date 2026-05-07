@@ -12,4 +12,4 @@ Please report security issues privately to the maintainer before opening a publi
 ## Out of scope
 
 - theoretical deliverability debates without a reproducible defect
-- issues in third-party providers unless Outreach Command 360 handles them insecurely
+- issues in third-party providers unless AxiomReach Hyperflow handles them insecurely

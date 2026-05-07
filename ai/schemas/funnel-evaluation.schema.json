@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FunnelEvaluation",
+  "type": "object",
+  "required": ["matched", "summary", "matchedRules", "recommendedPath", "htmlPreview", "suppressionRisk"],
+  "properties": {
+    "matched": {
+      "type": "boolean"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10
+    },
+    "matchedRules": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "recommendedPath": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "htmlPreview": {
+      "type": "string",
+      "minLength": 20
+    },
+    "suppressionRisk": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    }
+  },
+  "additionalProperties": false
+}

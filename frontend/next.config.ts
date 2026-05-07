@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@sameer/outreach-shared"]
+  transpilePackages: ["@sameer/axiomreach-shared"]
 };
 
 export default nextConfig;

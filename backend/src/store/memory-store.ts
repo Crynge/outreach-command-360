@@ -1,16 +1,22 @@
 import {
   buildDashboardSnapshot,
   buildSenderRoutingPlan,
+  evaluateFunnel,
   generateIcebreaker,
   scoreLead,
   seedCampaigns,
   seedContacts,
   seedDomains,
+  seedFunnels,
+  seedIntegrations,
+  seedScaleLanes,
   seedSenders,
   type Campaign,
   type Contact,
-  type Domain
-} from "@sameer/outreach-shared";
+  type Domain,
+  type Funnel,
+  type Integration
+} from "@sameer/axiomreach-shared";
 
 type VerificationRequest = {
   hostname: string;
@@ -21,6 +27,12 @@ type CampaignInput = {
   objective: string;
   targetRegion: string;
   dailyVolume: number;
+  funnelId: string;
+};
+
+type FunnelEvaluationInput = {
+  funnelId: string;
+  contactId: string;
 };
 
 export class MemoryStore {
@@ -28,6 +40,8 @@ export class MemoryStore {
   private senders = [...seedSenders];
   private campaigns = [...seedCampaigns];
   private contacts = [...seedContacts];
+  private integrations = [...seedIntegrations];
+  private funnels = [...seedFunnels];
   private webhookLog: Array<Record<string, unknown>> = [];
 
   summary() {
@@ -38,6 +52,9 @@ export class MemoryStore {
       domains: this.domains,
       senders: this.senders,
       campaigns: this.campaigns,
+      integrations: this.integrations,
+      funnels: this.funnels,
+      scaleTopology: seedScaleLanes,
       contacts: this.contacts.map((contact) => ({
         ...contact,
         leadScore: scoreLead(contact),
@@ -89,7 +106,8 @@ export class MemoryStore {
       targetRegion: input.targetRegion,
       dailyVolume: input.dailyVolume,
       positiveReplyRate: 0,
-      contacts: 0
+      contacts: 0,
+      funnelId: input.funnelId
     };
     this.campaigns.unshift(campaign);
     return campaign;
@@ -100,7 +118,7 @@ export class MemoryStore {
   }
 
   senderRouting() {
-    return buildDashboardSnapshot().routing;
+    return buildSenderRoutingPlan(this.senders);
   }
 
   listContacts() {
@@ -126,6 +144,40 @@ export class MemoryStore {
     };
   }
 
+  listIntegrations() {
+    return this.integrations;
+  }
+
+  testIntegration(integrationId: string): Integration {
+    const integration = this.integrations.find((entry) => entry.id === integrationId) ?? this.integrations[0];
+    integration.status = integration.healthScore > 78 ? "connected" : "degraded";
+    integration.healthScore = Math.min(99, integration.healthScore + 1);
+    return integration;
+  }
+
+  listFunnels() {
+    return this.funnels;
+  }
+
+  getFunnel(funnelId: string): Funnel {
+    return this.funnels.find((entry) => entry.id === funnelId) ?? this.funnels[0];
+  }
+
+  evaluateFunnelSelection(input: FunnelEvaluationInput) {
+    const funnel = this.getFunnel(input.funnelId);
+    const contact = this.contacts.find((entry) => entry.id === input.contactId) ?? this.contacts[0];
+
+    return {
+      funnel,
+      contact,
+      evaluation: evaluateFunnel(funnel, contact)
+    };
+  }
+
+  scaleTopology() {
+    return seedScaleLanes;
+  }
+
   ingestWebhook(event: Record<string, unknown>) {
     this.webhookLog.unshift({
       receivedAt: new Date().toISOString(),
@@ -146,7 +198,8 @@ export class MemoryStore {
       status: "ok",
       queueDepth: 12,
       senderCoverage: this.senders.length,
-      domainsHealthy: this.domains.filter((domain) => domain.status === "healthy").length
+      domainsHealthy: this.domains.filter((domain) => domain.status === "healthy").length,
+      integrationsConnected: this.integrations.filter((integration) => integration.status === "connected").length
     };
   }
 }

@@ -1,6 +1,6 @@
 # Icebreaker System Prompt
 
-You are the personalization engine for Outreach Command 360.
+You are the personalization engine for AxiomReach Hyperflow.
 
 ## Goals
 

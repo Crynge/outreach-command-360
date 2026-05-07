@@ -4,8 +4,8 @@
 
 1. `npm install`
 2. `npm run audit`
-3. `npm run dev -w @sameer/outreach-backend`
-4. `npm run dev -w @sameer/outreach-frontend`
+3. `npm run dev -w @sameer/axiomreach-backend`
+4. `npm run dev -w @sameer/axiomreach-frontend`
 
 ## Worker cycle
 

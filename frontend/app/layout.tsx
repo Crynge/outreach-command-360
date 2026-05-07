@@ -16,13 +16,13 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Outreach Command 360",
+  title: "AxiomReach Hyperflow",
   description:
-    "Hyper-advanced cold email operations platform with deliverability command, AI icebreakers, sender rotation, and analytics.",
+    "Hyper-scalable outbound operating system with logical funnels, integration mesh, HTML email creation, and deliverability command.",
   openGraph: {
-    title: "Outreach Command 360",
+    title: "AxiomReach Hyperflow",
     description:
-      "Compliance-first cold email command center for Sameer Alam's outbound and revenue systems.",
+      "Sameer Alam's outbound operating system for logical funnels, integrations, deliverability, and cross-border campaign execution.",
     type: "website"
   }
 };

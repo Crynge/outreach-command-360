@@ -1,5 +1,5 @@
 {
-  "name": "@sameer/outreach-worker",
+  "name": "@sameer/axiomreach-worker",
   "version": "0.1.0",
   "type": "module",
   "main": "dist/index.js",
@@ -10,7 +10,7 @@
     "lint": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@sameer/outreach-shared": "0.1.0"
+    "@sameer/axiomreach-shared": "0.1.0"
   },
   "devDependencies": {
     "@types/node": "^24.3.0",

@@ -11,7 +11,7 @@ export function createApp() {
 
   app.get("/", (_request, response) => {
     response.json({
-      name: "Outreach Command 360 API",
+      name: "AxiomReach Hyperflow API",
       docs: "/api/health",
       mode: "demo-control-plane"
     });

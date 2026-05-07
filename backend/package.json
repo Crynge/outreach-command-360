@@ -1,5 +1,5 @@
 {
-  "name": "@sameer/outreach-backend",
+  "name": "@sameer/axiomreach-backend",
   "version": "0.1.0",
   "type": "module",
   "main": "dist/server.js",
@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@sameer/outreach-shared": "0.1.0",
+    "@sameer/axiomreach-shared": "0.1.0",
     "cors": "^2.8.5",
     "express": "^5.1.0",
     "zod": "^4.1.5"

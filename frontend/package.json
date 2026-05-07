@@ -1,5 +1,5 @@
 {
-  "name": "@sameer/outreach-frontend",
+  "name": "@sameer/axiomreach-frontend",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,7 @@
     "lint": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@sameer/outreach-shared": "0.1.0",
+    "@sameer/axiomreach-shared": "0.1.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.542.0",
     "next": "^15.5.5",

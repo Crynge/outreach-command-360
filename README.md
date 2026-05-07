@@ -1,37 +1,38 @@
-# Outreach Command 360
+# AxiomReach Hyperflow
 
-![Stars](https://img.shields.io/github/stars/Crynge/outreach-command-360?style=flat-square) ![License](https://img.shields.io/github/license/Crynge/outreach-command-360?style=flat-square) ![CI](https://img.shields.io/github/actions/workflow/status/Crynge/outreach-command-360/ci.yml?style=flat-square&label=ci)
+![Stars](https://img.shields.io/github/stars/Crynge/axiomreach-hyperflow?style=flat-square) ![License](https://img.shields.io/github/license/Crynge/axiomreach-hyperflow?style=flat-square) ![CI](https://img.shields.io/github/actions/workflow/status/Crynge/axiomreach-hyperflow/ci.yml?style=flat-square&label=ci)
 
 ![Social Preview](docs/social-preview.png)
 
-> Premium 360 cold email marketing platform branded around Sameer Alam: campaign command, AI icebreakers, sender routing, domain health, analytics, NGINX routing, n8n webhooks, and production-shaped docs.
+> Hyper-scalable outbound operating system for Sameer Alam: logical funnel creation, branded HTML email composition, AI icebreakers, integration mesh, sender routing, scale lanes, and deliverability command.
 
-**GitHub Search Keywords:** cold email platform, outbound email software, deliverability dashboard, sender rotation, AI icebreakers, lead scoring, email analytics, n8n webhook automation, Next.js email SaaS
+**GitHub Search Keywords:** cold email platform, outbound operating system, HTML email funnel builder, logical email automation, deliverability dashboard, sender rotation, AI personalization, n8n outbound automation, Next.js email SaaS
 
 <div align="center">
 
-[Screenshots](#screenshots) | [Architecture](docs/architecture.md) | [API Reference](docs/api-reference.md) | [Deliverability Guide](docs/deliverability-guide.md) | [Runbook](docs/runbook.md) | [Audit](docs/final-audit.md) | [Authors](AUTHORS.md)
+[Screenshots](#screenshots) | [Architecture](docs/architecture.md) | [Integrations + Funnels](docs/integrations-and-funnels.md) | [API Reference](docs/api-reference.md) | [Deliverability Guide](docs/deliverability-guide.md) | [Runbook](docs/runbook.md) | [Audit](docs/final-audit.md) | [Authors](AUTHORS.md)
 
 </div>
 
 ## Why this repo exists
 
-Outreach Command 360 is a **compliance-first outbound operations starter** for teams that want one control surface for:
+AxiomReach Hyperflow is a **compliance-first outbound operations starter** for teams that want one control surface for:
 
-- campaign creation and daily pacing
-- sender/domain health visibility
-- AI-generated icebreakers with structured output
-- lead scoring and prioritization
-- analytics visibility for sent, delivered, clicked, and replied traffic
-- NGINX and automation-friendly deployment surfaces
+- campaign creation and pacing
+- logical funnel authoring with `all`, `any`, and `not` operators
+- branded HTML email rendering from reusable funnel steps
+- sender, domain, and scale-lane governance
+- AI-generated icebreakers and lead scoring
+- CRM, automation, enrichment, warehouse, and delivery integrations
+- analytics visibility for sent, delivered, clicked, replied, and funnel-state movement
 
 This repo is intentionally architected as a **serious monorepo starter**, not a one-file demo.
 
 ## Screenshots
 
-![Outreach Command 360 dashboard](docs/screenshots/dashboard-home.png)
-![Outreach Command 360 hero](docs/screenshots/dashboard-hero.png)
-![Outreach Command 360 operations board](docs/screenshots/operations-board.png)
+![AxiomReach Hyperflow dashboard](docs/screenshots/dashboard-home.png)
+![AxiomReach Hyperflow hero](docs/screenshots/dashboard-hero.png)
+![AxiomReach Hyperflow operations board](docs/screenshots/operations-board.png)
 
 ## Stack
 
@@ -39,34 +40,36 @@ This repo is intentionally architected as a **serious monorepo starter**, not a 
 | --- | --- |
 | Frontend | Next.js App Router, TypeScript, Tailwind CSS |
 | Backend | Express, TypeScript, structured API routes |
-| Worker | Node.js worker with sender-release recommendations |
-| Shared logic | Type contracts, scoring, routing, seed data |
+| Worker | Node.js dispatch and shard-report engine |
+| Shared logic | Type contracts, scoring, routing, logical operators, HTML rendering |
 | Infra | Docker Compose, NGINX, GitHub Actions |
 | AI layer | Prompt templates + JSON schema validation |
 
 ## Monorepo layout
 
 ```text
-outreach-command-360/
+axiomreach-hyperflow/
 |-- frontend/             Next.js operator console
-|-- backend/              API for campaigns, domains, analytics, webhooks
-|-- worker/               Queue/dispatch reporting engine
-|-- packages/shared/      Shared contracts, scoring, routing, demo data
+|-- backend/              API for campaigns, integrations, funnels, analytics, webhooks
+|-- worker/               Queue and scale-lane reporting engine
+|-- packages/shared/      Shared contracts, scoring, logical operators, HTML rendering
 |-- nginx/                Reverse-proxy routing
 |-- infrastructure/       Docker Compose stack
 |-- ai/                   Prompt contracts and schema validation
 |-- n8n-integrations/     Webhook payload examples
-|-- docs/                 Architecture, API, deliverability, runbook
+|-- docs/                 Architecture, API, deliverability, funnels, runbook
 `-- tests/                API and browser smoke coverage
 ```
 
 ## Core capabilities
 
-- **Campaign command surface** with objective framing, region targeting, and live pacing cards
+- **Campaign command surface** with objective framing, region targeting, and funnel attachment
 - **Deliverability board** for domain posture, tracking domains, and authentication status
-- **Sender routing matrix** with recommended scale, steady, and cooldown states
-- **AI icebreaker lab** using schema-validated personalization output
-- **Lead priority layer** with weighted scoring and human-readable reason strings
+- **Sender rotation matrix** with recommended scale, steady, and cooldown states
+- **Integration mesh** for CRM, AI, delivery, enrichment, automation, and warehouse systems
+- **Logical funnel engine** with nested condition groups and matched-rule explanations
+- **HTML email preview layer** generated from reusable funnel steps
+- **Scale topology board** for queue shards, regional lanes, and operator routing logic
 - **n8n webhook compatibility** for campaign updates and lead-score change broadcasts
 
 ## Quick start
@@ -79,14 +82,14 @@ npm run audit
 ### Run locally
 
 ```bash
-npm run dev -w @sameer/outreach-backend
-npm run dev -w @sameer/outreach-frontend
+npm run dev -w @sameer/axiomreach-backend
+npm run dev -w @sameer/axiomreach-frontend
 ```
 
 ### Worker cycle
 
 ```bash
-npm run build -w @sameer/outreach-worker
+npm run build -w @sameer/axiomreach-worker
 node worker/dist/index.js
 ```
 
@@ -111,7 +114,7 @@ This repo is presented as a public-facing flagship starter for **Sameer Alam / C
 
 ## Compliance note
 
-This project is positioned as a deliverability-aware outbound operations platform. It demonstrates domain health, sender pacing, and structured personalization patterns; it does **not** claim to be a bypass tool for abuse, phishing, or deceptive mass spam.
+This project is positioned as a deliverability-aware outbound operations platform. It demonstrates domain health, sender pacing, logical funnels, and structured personalization patterns; it does **not** claim to be a bypass tool for abuse, phishing, or deceptive mass spam.
 
 ## License
 

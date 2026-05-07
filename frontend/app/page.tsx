@@ -1,4 +1,4 @@
-import { buildDashboardSnapshot } from "@sameer/outreach-shared";
+import { buildDashboardSnapshot } from "@sameer/axiomreach-shared";
 
 import { ControlSurface } from "../components/control-surface";
 

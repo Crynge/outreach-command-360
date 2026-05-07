@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving Outreach Command 360.
+Thanks for your interest in improving AxiomReach Hyperflow.
 
 ## Workflow
 

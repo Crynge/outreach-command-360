@@ -1,8 +1,8 @@
 {
-  "name": "outreach-command-360",
+  "name": "axiomreach-hyperflow",
   "version": "0.1.0",
   "private": true,
-  "description": "Compliance-first 360 cold email operations platform with routing, AI personalization, analytics, and deliverability control.",
+  "description": "Hyper-scalable outbound email operating system with logical funnels, HTML email creation, integrations, analytics, and deliverability control.",
   "workspaces": [
     "frontend",
     "backend",
@@ -10,9 +10,9 @@
     "packages/shared"
   ],
   "scripts": {
-    "build": "npm run build -w @sameer/outreach-shared && npm run build -w @sameer/outreach-backend && npm run build -w @sameer/outreach-worker && npm run build -w @sameer/outreach-frontend",
-    "lint": "npm run build -w @sameer/outreach-shared && npm run lint -w @sameer/outreach-backend && npm run lint -w @sameer/outreach-worker && npm run lint -w @sameer/outreach-frontend",
-    "test": "npm run build -w @sameer/outreach-shared && npm run test -w @sameer/outreach-backend && node ai/validate.mjs",
+    "build": "npm run build -w @sameer/axiomreach-shared && npm run build -w @sameer/axiomreach-backend && npm run build -w @sameer/axiomreach-worker && npm run build -w @sameer/axiomreach-frontend",
+    "lint": "npm run build -w @sameer/axiomreach-shared && npm run lint -w @sameer/axiomreach-backend && npm run lint -w @sameer/axiomreach-worker && npm run lint -w @sameer/axiomreach-frontend",
+    "test": "npm run build -w @sameer/axiomreach-shared && npm run test -w @sameer/axiomreach-backend && node ai/validate.mjs",
     "audit": "npm run lint && npm run test && npm run build"
   },
   "engines": {

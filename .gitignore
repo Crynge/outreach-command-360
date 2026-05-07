@@ -12,4 +12,6 @@ frontend/.next/
 frontend/out/
 backend/dist/
 worker/dist/
+packages/shared/dist/
+dispatch-report.json
 docs/screenshots/*.tmp
