@@ -1,0 +1,11 @@
+{
+  "name": "outreach-campaign-updates",
+  "method": "POST",
+  "path": "/webhooks/n8n/campaign-updates",
+  "examplePayload": {
+    "campaignId": "cmp_01",
+    "status": "running",
+    "sentToday": 288,
+    "positiveReplyRate": 8.9
+  }
+}

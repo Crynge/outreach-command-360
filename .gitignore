@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.log
+.env
+.env.local
+frontend/.next/
+frontend/out/
+backend/dist/
+worker/dist/
+docs/screenshots/*.tmp

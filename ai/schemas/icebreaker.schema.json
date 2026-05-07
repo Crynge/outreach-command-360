@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Icebreaker",
+  "type": "object",
+  "required": ["opener", "confidence", "source"],
+  "properties": {
+    "opener": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 180
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 3
+    }
+  },
+  "additionalProperties": false
+}

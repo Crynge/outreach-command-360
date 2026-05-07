@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" fill="none">
+  <rect width="1280" height="640" fill="#090806"/>
+  <circle cx="1090" cy="110" r="220" fill="#FF8F5A" fill-opacity="0.15"/>
+  <circle cx="160" cy="96" r="180" fill="#B38857" fill-opacity="0.18"/>
+  <rect x="54" y="56" width="1172" height="528" rx="36" fill="#110F0B" stroke="rgba(255,255,255,0.08)"/>
+  <text x="104" y="146" fill="#B38857" font-size="28" font-family="Georgia, serif" letter-spacing="8">SAMEER ALAM / COLD EMAIL PLATFORM</text>
+  <text x="104" y="252" fill="#F3ECE4" font-size="74" font-family="Georgia, serif">Outreach Command 360</text>
+  <text x="104" y="322" fill="#D5C9BD" font-size="24" font-family="Arial, sans-serif">Compliance-first outbound command center with AI icebreakers, sender routing, domain health, analytics, and webhook-ready automation.</text>
+  <rect x="104" y="392" width="318" height="112" rx="28" fill="#171410" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="446" y="392" width="318" height="112" rx="28" fill="#171410" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="788" y="392" width="318" height="112" rx="28" fill="#171410" stroke="rgba(255,255,255,0.08)"/>
+  <text x="136" y="438" fill="#9F9488" font-size="18" font-family="Arial, sans-serif" letter-spacing="4">DELIVERY RATE</text>
+  <text x="478" y="438" fill="#9F9488" font-size="18" font-family="Arial, sans-serif" letter-spacing="4">REPLY RATE</text>
+  <text x="820" y="438" fill="#9F9488" font-size="18" font-family="Arial, sans-serif" letter-spacing="4">PIPELINE COVERAGE</text>
+  <text x="136" y="484" fill="#F3ECE4" font-size="42" font-family="Arial, sans-serif">97.1%</text>
+  <text x="478" y="484" fill="#F3ECE4" font-size="42" font-family="Arial, sans-serif">9.1%</text>
+  <text x="820" y="484" fill="#F3ECE4" font-size="42" font-family="Arial, sans-serif">14.6x</text>
+</svg>

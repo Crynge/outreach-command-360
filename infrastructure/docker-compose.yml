@@ -1,0 +1,64 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: devuser
+      POSTGRES_PASSWORD: devpass
+      POSTGRES_DB: coldemail
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  backend:
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -w @sameer/outreach-backend"
+    volumes:
+      - ../:/app
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+      - redis
+
+  frontend:
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -w @sameer/outreach-frontend"
+    volumes:
+      - ../:/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  worker:
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -w @sameer/outreach-worker"
+    volumes:
+      - ../:/app
+    depends_on:
+      - redis
+      - backend
+
+  nginx:
+    image: nginx:alpine
+    volumes:
+      - ../nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  postgres-data:

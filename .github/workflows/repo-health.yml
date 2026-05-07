@@ -1,0 +1,15 @@
+name: Repo Health
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
+
+jobs:
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -f README.md
+      - run: test -f AUTHORS.md
+      - run: test -f docs/architecture.md

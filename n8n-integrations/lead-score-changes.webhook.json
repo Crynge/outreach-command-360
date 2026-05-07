@@ -1,0 +1,11 @@
+{
+  "name": "outreach-lead-score-changes",
+  "method": "POST",
+  "path": "/webhooks/n8n/lead-score-changes",
+  "examplePayload": {
+    "contactId": "ct_01",
+    "previousTier": "priority",
+    "currentTier": "hot",
+    "score": 84
+  }
+}
